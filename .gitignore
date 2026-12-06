@@ -1,0 +1,38 @@
+# 构建产物
+build/
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.map
+*.su
+
+# IDE
+.vscode/
+.settings/
+.cproject
+.project
+*.launch
+.metadata/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 大文件与工具
+*.exe
+*.msi
+*.zip
+*.7z
+*.mp4
+*.npy
+
+# 原始日志（只保留 samples 里的样例）
+data/raw/
