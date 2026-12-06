@@ -28,17 +28,18 @@ MCU           := -mcpu=cortex-m3 -mthumb -mfloat-abi=soft
 OPT           := -Og -g3
 WARN          := -Wall -fmessage-length=0
 
-# Toolchain: prefer the CubeIDE bundled GNU Arm toolchain (absolute path),
-# fall back to whatever arm-none-eabi-* is on PATH.
-TOOLCHAIN_BIN := D:/STM32/CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin
-ifeq ($(wildcard $(TOOLCHAIN_BIN)/arm-none-eabi-gcc.exe),)
+# Toolchain: arm-none-eabi-* from PATH.
+# If the toolchain is not on PATH, point TOOLCHAIN_BIN at its bin directory:
+#   set TOOLCHAIN_BIN=D:/path/to/arm-gnu-toolchain/bin    (Windows CMD)
+TOOLCHAIN_BIN ?=
+ifeq ($(TOOLCHAIN_BIN),)
 CC            := arm-none-eabi-gcc
 OBJCOPY       := arm-none-eabi-objcopy
 SIZE          := arm-none-eabi-size
 else
-CC            := $(TOOLCHAIN_BIN)/arm-none-eabi-gcc.exe
-OBJCOPY       := $(TOOLCHAIN_BIN)/arm-none-eabi-objcopy.exe
-SIZE          := $(TOOLCHAIN_BIN)/arm-none-eabi-size.exe
+CC            := $(TOOLCHAIN_BIN)/arm-none-eabi-gcc
+OBJCOPY       := $(TOOLCHAIN_BIN)/arm-none-eabi-objcopy
+SIZE          := $(TOOLCHAIN_BIN)/arm-none-eabi-size
 endif
 AS            := $(CC) -x assembler-with-cpp
 

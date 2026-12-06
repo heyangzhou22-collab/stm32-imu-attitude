@@ -107,19 +107,47 @@ data/samples/        原始日志与 CSV 样例
 
 ## 六、编译与烧录
 
+### 环境
+
+只需要 `arm-none-eabi-gcc` 13.x（[ARM 官方工具链](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads)，或直接用 STM32CubeIDE 自带的那份）。不需要 CubeIDE 工程文件，Makefile 直接调编译器。
+
+Makefile 默认从 PATH 找 `arm-none-eabi-gcc`；如果没加 PATH，用 `TOOLCHAIN_BIN` 指向工具链的 `bin` 目录即可：
+
+```bat
+:: Windows CMD，路径换成自己机器上的
+set TOOLCHAIN_BIN=D:\STM32\CubeIDE\plugins\...\tools\bin
+```
+
+### 编译
+
 ```bash
 cd firmware/06_M6
-make -j4          # 需要 arm-none-eabi-gcc
-# 产物 build/LED_Blink_M6.elf / .hex / .bin
+make -j4
 ```
 
-烧录（ST-Link）：
+产物在 `build/`：`LED_Blink.elf` / `.hex` / `.bin`，链接结束会打印内存占用（实测 **FLASH 27688 B / RAM 2552 B**）。
 
 ```bash
-STM32_Programmer_CLI -c port=SWD -w LED_Blink_M6.hex -v -rst
+make clean        # 删除 build/
 ```
 
-也可以直接用仓库里的 `firmware/06_M6/LED_Blink_M6.hex` 烧录，不需要工具链。
+**可复现性**：本仓库源码 + 本 Makefile 编出的 hex 与归档的 `firmware/06_M6/LED_Blink_M6.hex` **逐字节一致**，MD5 均为 `6C04AAC6F3F86CA9715531364CA77824`（77953 B）。
+
+> 已知坑：Windows 用户名含中文时，链接会报 `Cannot create temporary file in C:\Users\...\Temp`（gbk 路径传进 gcc 变乱码）。把 TMP 指到纯英文目录即可：
+> ```bat
+> set TMP=D:\tmp
+> set TEMP=D:\tmp
+> ```
+
+### 烧录
+
+ST-Link + STM32CubeProgrammer CLI：
+
+```bash
+STM32_Programmer_CLI -c port=SWD -w firmware/06_M6/LED_Blink_M6.hex -v -rst
+```
+
+或者用 CubeProgrammer 图形界面直接加载这个 hex。**只想跑起来看现象的话，用归档 hex 就行，不用配编译环境。**
 
 ## 七、已知限制
 
