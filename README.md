@@ -206,3 +206,12 @@ STM32_Programmer_CLI -c port=SWD -w firmware/06_M6/LED_Blink_M6.hex -v -rst
 
 硬件：正点原子 M48Z-M3（STM32F103C8T6，64KB Flash / 20KB RAM）、MPU6050、ST-Link V2、CH340。
 工具链：STM32CubeIDE 1.18.0 + arm-none-eabi-gcc，手写 Makefile（ST 在线器件库下线，改用离线手工组装 HAL 工程）。
+
+## 相关仓库
+
+- [sky130-eda-portfolio](https://github.com/heyangzhou22-collab/sky130-eda-portfolio) — 同一套"自己动手把东西做出来"的思路的数字侧：用 OpenLane + sky130 从 Verilog 做到 GDS，含时序收敛实验与门级仿真
+
+## 许可
+
+MIT License，见 [`LICENSE`](LICENSE)。代码类项目用 MIT 最常见；STM32 HAL 与 CubeIDE 生成的启动文件版权归 ST，随本项目一并分发。
+
